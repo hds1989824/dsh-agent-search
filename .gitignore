@@ -6,3 +6,6 @@ Thumbs.db
 # 本地索引缓存（由插件在本机生成，不入库）
 index.json
 agent-search-index.json
+
+# 本地维护交接笔记（仅本机，不公开）
+docs/HANDOFF.md
