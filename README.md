@@ -3,6 +3,8 @@
 DSH 左侧栏插件：跨本机各 AI Agent 客户端的**会话模糊搜索**与**文件反查**。
 基于持久化的字符 bigram 索引，纯本地、只读、无网络。
 
+![本机 Agent 任务 & 文件搜索面板：左侧栏入口、搜索框、两列瀑布流结果](https://raw.githubusercontent.com/hds1989824/dsh-agent-search/main/docs/screenshot-2026-12-08.png)
+
 ## 功能
 
 - 左侧栏新增 **「本机 Agent 任务 & 文件搜索」** 面板，顶部一个搜索框。
