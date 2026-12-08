@@ -1,0 +1,42 @@
+{
+  "name": "dsh-agent-search",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "DeepSeek Harness bundle: fuzzy search across local agent-client sessions and reverse-lookup of files, over a persistent bigram index.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hds1989824/dsh-agent-search.git"
+  },
+  "homepage": "https://github.com/hds1989824/dsh-agent-search#readme",
+  "bugs": { "url": "https://github.com/hds1989824/dsh-agent-search/issues" },
+  "keywords": ["dsh", "deepseek-harness", "plugin", "search", "agent", "session", "logs"],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib/*.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": { "node": ">=22.15" },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

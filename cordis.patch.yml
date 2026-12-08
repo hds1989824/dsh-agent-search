@@ -1,0 +1,4 @@
+- insert:
+    - id: agent-search
+      name: 'dsh-agent-search'
+      config: {}
