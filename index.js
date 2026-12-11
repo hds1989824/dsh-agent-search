@@ -6,7 +6,7 @@
  *
  *   GET /plugins/agent-search/query?q=<kw>&mode=message|file&platform=<id>&limit=<n>
  *   GET /plugins/agent-search/stats
- *   GET /plugins/agent-search/reindex?days=<n>
+ *   GET /plugins/agent-search/reindex?start=YYYY-MM-DD&end=YYYY-MM-DD
  *
  * The index is refreshed in the background when it is missing or older than a
  * day, so a search normally answers from memory.
