@@ -1,6 +1,6 @@
 {
   "name": "dsh-agent-search",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "DeepSeek Harness bundle: fuzzy search across local agent-client sessions and reverse-lookup of files, over a persistent bigram index.",
   "license": "MIT",
