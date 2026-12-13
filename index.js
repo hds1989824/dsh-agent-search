@@ -126,17 +126,20 @@ export function apply(ctx) {
     if (registered) return;
     const webServer = ctx.get('webServer') ?? ctx.get('httpServer');
     const connection = ctx.get('connection');
-    if (!webServer || !connection) return;
+    if (!webServer) return;
     registered = true;
 
     ctx.effect(() => webServer.register({
       kind: 'exact',
       path: '/plugins/agent-search/stats',
+      auth: 'required',
       handler: async (req, res) => {
-        const rejection = connection.requestRejection(req);
-        if (rejection !== undefined) {
-          sendJson(res, rejection, { error: rejection === 401 ? 'unauthorized' : 'forbidden' });
-          return;
+        if (connection && typeof connection.requestRejection === 'function') {
+          const rejection = connection.requestRejection(req);
+          if (rejection !== undefined) {
+            sendJson(res, rejection, { error: rejection === 401 ? 'unauthorized' : 'forbidden' });
+            return;
+          }
         }
         try {
           await ensureIndex();
@@ -160,11 +163,14 @@ export function apply(ctx) {
     ctx.effect(() => webServer.register({
       kind: 'exact',
       path: '/plugins/agent-search/reindex',
+      auth: 'required',
       handler: async (req, res) => {
-        const rejection = connection.requestRejection(req);
-        if (rejection !== undefined) {
-          sendJson(res, rejection, { error: rejection === 401 ? 'unauthorized' : 'forbidden' });
-          return;
+        if (connection && typeof connection.requestRejection === 'function') {
+          const rejection = connection.requestRejection(req);
+          if (rejection !== undefined) {
+            sendJson(res, rejection, { error: rejection === 401 ? 'unauthorized' : 'forbidden' });
+            return;
+          }
         }
         const url = new URL(req.url ?? '/', 'http://localhost');
         const start = dayToEpoch(url.searchParams.get('start'), false);
@@ -182,11 +188,14 @@ export function apply(ctx) {
     ctx.effect(() => webServer.register({
       kind: 'exact',
       path: '/plugins/agent-search/query',
+      auth: 'required',
       handler: async (req, res) => {
-        const rejection = connection.requestRejection(req);
-        if (rejection !== undefined) {
-          sendJson(res, rejection, { error: rejection === 401 ? 'unauthorized' : 'forbidden' });
-          return;
+        if (connection && typeof connection.requestRejection === 'function') {
+          const rejection = connection.requestRejection(req);
+          if (rejection !== undefined) {
+            sendJson(res, rejection, { error: rejection === 401 ? 'unauthorized' : 'forbidden' });
+            return;
+          }
         }
         const url = new URL(req.url ?? '/', 'http://localhost');
         const q = (url.searchParams.get('q') ?? '').trim();
